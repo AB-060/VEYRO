@@ -1,0 +1,30 @@
+# VEYRO security core — Rust workspace.
+#
+# Phase 1: crate boundaries only. No cryptographic functionality is
+# implemented yet; see README.md and docs/architecture.md.
+
+[workspace]
+resolver = "2"
+members = ["crypto", "identity", "sessions", "backup"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.80"
+license = "UNLICENSED"
+publish = false
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+
+[profile.release]
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
