@@ -1,0 +1,23 @@
+# VEYRO mobile — see also the repository root .gitignore
+
+# Android / Gradle
+build/
+.gradle
+.kotlin/
+.cxx/
+local.properties
+*.hprof
+*.keystore
+*.jks
+
+# Node
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Metro
+*.jsbundle
+.metro-health-check*
+
+# Testing
+/coverage
