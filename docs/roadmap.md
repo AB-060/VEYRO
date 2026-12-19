@@ -7,7 +7,7 @@ Out of scope for the first release: iOS, groups, voice/video calls.
 
 | # | Phase | Main deliverables | Status |
 |---|-------|-------------------|--------|
-| 1 | Foundation & project setup | Repository, React Native Android app shell, theme, navigation, foundation screens, Rust workspace boundaries, documentation | **Complete except device launch — see checklist** |
+| 1 | Foundation & project setup | Repository, React Native Android app shell, theme, navigation, foundation screens, Rust workspace boundaries, documentation | **Complete — see checklist** |
 | 2 | Identity & key storage | `veyro-ffi` + Kotlin bridge, identity key generation, random Public ID, Android Keystore wrapping, QR code display/scan, optional username format | Not started |
 | 3 | Encrypted local storage | SQLCipher database, key wrapped by Keystore, local models for contacts and messages | Not started |
 | 4 | Backend & relay | Rust/Axum relay, PostgreSQL schema, prekey directory, temporary delivery queue, Hetzner deployment | Not started |
@@ -35,8 +35,11 @@ Out of scope for the first release: iOS, groups, voice/video calls.
 - [x] Rust workspace verified: `cargo fmt --check`, `cargo check`,
       `cargo clippy -D warnings`, `cargo test` (no tests yet — no logic)
 - [x] Production JS bundle builds (`react-native bundle`)
-- [ ] Launched on an emulator or device — no emulator or device was available
-      on the build machine; still to be done
+- [x] Launched on a Genymotion virtual device (Android 15 / API 35, x86_64):
+      splash → onboarding (tap and swipe) → welcome → authentication and
+      privacy placeholders → back navigation, in light and dark mode; no JS
+      errors in logcat; `ALLOW_BACKUP` flag confirmed off by `dumpsys package`
+- [x] VEYRO launcher icon (adaptive + legacy) and Android 12+ system splash
 
 ## Remaining work (beyond Phase 1)
 

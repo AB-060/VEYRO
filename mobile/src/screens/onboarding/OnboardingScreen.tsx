@@ -52,7 +52,7 @@ export function OnboardingScreen({
                   {
                     borderRadius: radii.pill,
                     backgroundColor:
-                      i === index ? colors.accent : colors.border,
+                      i === index ? colors.accent : colors.textMuted,
                   },
                 ]}
               />

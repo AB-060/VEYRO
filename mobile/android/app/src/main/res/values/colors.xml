@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Keep in sync with mobile/src/theme/colors.ts -->
+    <color name="veyro_icon_background">#07090C</color>
+    <color name="veyro_window_background">#F5F7FA</color>
+</resources>
