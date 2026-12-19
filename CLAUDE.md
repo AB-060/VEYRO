@@ -4,6 +4,17 @@ This file is the working agreement for anyone (human or automated) contributing
 to VEYRO. Read it before changing anything. When this file and another document
 disagree, this file wins; fix the other document.
 
+## 0. Vision
+
+VEYRO is a privacy-first, end-to-end encrypted messenger for Android:
+
+- No mandatory phone number or email address; identity is a random Public ID
+  generated on the device, with an optional username.
+- Contacts are added by QR code or Public ID — no address-book upload.
+- End-to-end encrypted one-to-one messaging; the server only relays ciphertext.
+- Integrated Tor connectivity, fail-closed.
+- Encrypted local storage; minimal server-side data; no analytics or ads.
+
 ## 1. Product identity
 
 - The product name is **VEYRO**. Use it exactly, everywhere: app name, package
@@ -57,6 +68,30 @@ Layering rules:
 4. Dependencies point inward: `screens → components/hooks → stores/services →
    models`. Services are the only JS layer allowed to call native modules.
 
+### Kotlin native integration rules
+- Native features are exposed to JS as TurboModules with a TypeScript spec
+  (React Native Codegen). No legacy bridge modules.
+- Kotlin calls Rust through one FFI crate (`veyro-ffi`, Phase 2; UniFFI
+  preferred, JNI fallback). FFI calls run off the UI thread.
+- Kotlin owns Android Keystore access; key material returned to JS is
+  limited to public data and opaque handles.
+
+### Future backend (Phase 4)
+- Rust + Axum relay, reachable only as a Tor onion service.
+- PostgreSQL self-hosted on Hetzner Cloud (Germany); Redis only when a
+  measured need exists.
+
+### Minimal database principles
+- Server stores only what is needed to route ciphertext; everything expires.
+- Never stored: phone numbers, emails, IP addresses, contact lists, message
+  plaintext, envelope sender identity, analytics. Details: `docs/database.md`.
+- Client: SQLite + SQLCipher, key wrapped by the Android Keystore (Phase 3).
+
+### Tor integration requirements (Phase 6)
+- Embedded Tor client (Arti evaluated first), onion-service-only relay.
+- Fail-closed: no clear-net fallback in strict privacy mode; no DNS outside
+  Tor; DNS/IP leak tests are a release gate. Details: `docs/network.md`.
+
 ## 4. Security requirements (non-negotiable)
 
 - Never claim a security property that is not implemented **and** tested. Docs
@@ -72,7 +107,9 @@ Layering rules:
 - Network code must be fail-closed: in strict privacy mode, if Tor is
   unavailable, nothing is sent over the clear-net.
 - Prefer fewer dependencies. Every new dependency needs a reason (maintenance
-  status, licence, size, security record).
+  status, licence, size, security record). Do not add a library for something
+  a few lines of code can do; remove dependencies that become unused.
+- Pin versions through lockfiles (`package-lock.json`, `Cargo.lock`).
 
 ## 5. Coding conventions
 
