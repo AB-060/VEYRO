@@ -1,0 +1,66 @@
+# ------------------------------------------------------------------
+# VEYRO — repository-wide ignore rules
+# Sub-projects (mobile/, native/rust-core/) may add their own rules.
+# ------------------------------------------------------------------
+
+# --- Secrets & credentials (never commit) --------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+keystore.properties
+signing.properties
+secrets.*
+*.secret
+google-services.json
+credentials.json
+service-account*.json
+id_rsa*
+id_ed25519*
+
+# --- OS / editor ----------------------------------------------------
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+*.iml
+
+# --- Node / JavaScript ---------------------------------------------
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.yarn/
+.pnp.*
+coverage/
+*.tsbuildinfo
+.eslintcache
+
+# --- Android / Gradle ----------------------------------------------
+.gradle/
+build/
+local.properties
+*.apk
+*.aab
+*.ap_
+*.dex
+captures/
+.externalNativeBuild/
+.cxx/
+*.hprof
+
+# --- Rust -----------------------------------------------------------
+target/
+**/*.rs.bk
+
+# --- Local tooling state -------------------------------------------
+.claude/settings.local.json
+*.log
